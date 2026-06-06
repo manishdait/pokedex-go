@@ -1,4 +1,4 @@
-package main
+package repl
 
 import (
 	"bufio"
@@ -10,7 +10,7 @@ import (
 	"github.com/manishdait/pokedex-go/internal"
 )
 
-func replLoop(cfg *internal.Config) {
+func ReplLoop(cfg *internal.Config) {
 	scanner := bufio.NewScanner(os.Stdin)
 
 	for {

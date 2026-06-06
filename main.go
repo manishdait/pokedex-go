@@ -7,6 +7,7 @@ import (
 	"github.com/manishdait/pokedex-go/internal"
 	"github.com/manishdait/pokedex-go/internal/cache"
 	"github.com/manishdait/pokedex-go/internal/pokeapi"
+	"github.com/manishdait/pokedex-go/internal/repl"
 )
 
 func main() {
@@ -20,5 +21,5 @@ func main() {
 		Cache:      cache.NewCache(time.Minute * 5),
 	}
 
-	replLoop(&cfg)
+	repl.ReplLoop(&cfg)
 }
