@@ -22,28 +22,28 @@ func Search(cfg *internal.Config, args []string) error {
 
 	fmt.Printf("#%-4d %-20s\n", pokemon.ID, strings.ToUpper(pokemon.Name))
 	fmt.Println("===================================")
-	
+
 	fmt.Printf("%-10s ", "Types:")
 	for i, t := range pokemon.Types {
 		fmt.Print(t.Type.Name)
 
-		if i == len(pokemon.Types) - 1 {
+		if i == len(pokemon.Types)-1 {
 			fmt.Println()
 		} else {
 			fmt.Print(" / ")
 		}
 	}
-	
+
 	fmt.Println()
-	
+
 	fmt.Printf("%-10s %d\n", "Height:", pokemon.Height)
 	fmt.Printf("%-10s %d\n", "Weight:", pokemon.Weight)
-	
+
 	fmt.Println("\nBase Stats")
 	fmt.Println("-----------------------------------")
-	
+
 	for _, stat := range pokemon.Stats {
-		fmt.Printf("%-15s %3d\n",strings.ToUpper(stat.Stat.Name), stat.BaseStat)
+		fmt.Printf("%-15s %3d\n", strings.ToUpper(stat.Stat.Name), stat.BaseStat)
 	}
 
 	fmt.Println("\nAbilities")
@@ -52,6 +52,6 @@ func Search(cfg *internal.Config, args []string) error {
 	for _, ability := range pokemon.Abilities {
 		fmt.Println(strings.ToUpper(ability.Ability.Name))
 	}
-	
+
 	return nil
-} 
+}

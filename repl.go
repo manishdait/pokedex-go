@@ -15,10 +15,10 @@ func replLoop(cfg *internal.Config) {
 
 	for {
 		fmt.Print("\npokedex> ")
-		
+
 		scanner.Scan()
 		text := scanner.Text()
-		
+
 		cleanedText := cleanText(text)
 
 		if len(cleanedText) == 0 {

@@ -7,5 +7,5 @@ import (
 
 type Config struct {
 	PokeClient pokeapi.Client
-	Cache cache.Cache
+	Cache      cache.Cache
 }

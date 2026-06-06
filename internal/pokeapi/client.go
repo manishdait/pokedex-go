@@ -28,7 +28,7 @@ func (c *Client) GetPokemonByName(cache *cache.Cache, name string) (Pokemon, err
 
 	data, ok := cache.Get(requestUrl)
 	if ok {
-	    pokemon := Pokemon{}
+		pokemon := Pokemon{}
 		json.Unmarshal(data, &pokemon)
 
 		return pokemon, nil
@@ -43,7 +43,7 @@ func (c *Client) GetPokemonByName(cache *cache.Cache, name string) (Pokemon, err
 	defer resp.Body.Close()
 
 	if resp.StatusCode != http.StatusOK {
-		return Pokemon{}, fmt.Errorf("Invalid status code %d", resp.StatusCode);
+		return Pokemon{}, fmt.Errorf("Invalid status code %d", resp.StatusCode)
 	}
 
 	pokemon := Pokemon{}
@@ -67,12 +67,12 @@ func (c *Client) GetEvolutionChainById(cache *cache.Cache, id string) (Evolution
 
 	data, ok := cache.Get(requestUrl)
 	if ok {
-	    evolution := EvolutionChain{}
+		evolution := EvolutionChain{}
 		json.Unmarshal(data, &evolution)
 
 		return evolution, nil
 	}
-	
+
 	resp, err := c.http.Get(requestUrl)
 	if err != nil {
 		return EvolutionChain{}, err
@@ -81,7 +81,7 @@ func (c *Client) GetEvolutionChainById(cache *cache.Cache, id string) (Evolution
 	defer resp.Body.Close()
 
 	if resp.StatusCode != http.StatusOK {
-		return EvolutionChain{}, fmt.Errorf("Invalid status code %d", resp.StatusCode);
+		return EvolutionChain{}, fmt.Errorf("Invalid status code %d", resp.StatusCode)
 	}
 
 	evolution := EvolutionChain{}

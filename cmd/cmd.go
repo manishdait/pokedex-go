@@ -3,32 +3,32 @@ package cmd
 import "github.com/manishdait/pokedex-go/internal"
 
 type Command struct {
-	Name string
+	Name        string
 	Description string
-	Callback func(*internal.Config, []string) error
+	Callback    func(*internal.Config, []string) error
 }
 
 func GetAvailableCommands() map[string]Command {
-	return map[string]Command {
+	return map[string]Command{
 		"exit": {
-			Name: "exit",
+			Name:        "exit",
 			Description: "Exit Pokedex",
-			Callback: Exit,
+			Callback:    Exit,
 		},
 		"help": {
-			Name: "help",
+			Name:        "help",
 			Description: "To see available commands",
-			Callback: Help,
+			Callback:    Help,
 		},
 		"search": {
-			Name: "search <name/id>",
+			Name:        "search <name/id>",
 			Description: "Search Pokemon by name or id",
-			Callback: Search,
+			Callback:    Search,
 		},
 		"evolution": {
-			Name: "evolution <id>",
+			Name:        "evolution <id>",
 			Description: "Show evolution chain",
-			Callback: Evolution,
+			Callback:    Evolution,
 		},
 	}
 }

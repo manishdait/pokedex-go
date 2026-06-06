@@ -3,16 +3,16 @@ package main
 import "testing"
 
 func TestCleanText(t *testing.T) {
-	cases := []struct{
-		input string
+	cases := []struct {
+		input    string
 		expected []string
-	} {
+	}{
 		{
-			input: "hello world",
+			input:    "hello world",
 			expected: []string{"hello", "world"},
 		},
 		{
-			input: "Hello World",
+			input:    "Hello World",
 			expected: []string{"hello", "world"},
 		},
 	}
@@ -33,7 +33,7 @@ func TestCleanText(t *testing.T) {
 			if actual[i] != c.expected[i] {
 				t.Errorf(
 					"actual `%s` not match expected `%s`",
-					actual[i], 
+					actual[i],
 					c.expected[i],
 				)
 			}

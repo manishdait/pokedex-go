@@ -17,7 +17,7 @@ func main() {
 
 	cfg := internal.Config{
 		PokeClient: pokeapi.NewClient(),
-		Cache: cache.NewCache(time.Minute * 5),
+		Cache:      cache.NewCache(time.Minute * 5),
 	}
 
 	replLoop(&cfg)

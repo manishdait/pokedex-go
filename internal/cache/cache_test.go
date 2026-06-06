@@ -14,10 +14,10 @@ func TestCreateCache(t *testing.T) {
 }
 
 func TestAddGetCache(t *testing.T) {
-	cases := []struct{
+	cases := []struct {
 		key string
 		val string
-	} {
+	}{
 		{
 			key: "key1",
 			val: "val1",
@@ -41,7 +41,7 @@ func TestAddGetCache(t *testing.T) {
 		if string(actual) != c.val {
 			t.Errorf("actual %s value not match %s expected", actual, c.val)
 		}
-	} 
+	}
 }
 
 func TestReapCache(t *testing.T) {
@@ -55,10 +55,10 @@ func TestReapCache(t *testing.T) {
 	time.Sleep(interval + time.Millisecond)
 
 	_, ok := cache.Get(key)
-	
+
 	if ok {
 		t.Errorf("%s key should have been removed", key)
-	} 
+	}
 }
 
 func TestReapCacheFail(t *testing.T) {
@@ -72,8 +72,8 @@ func TestReapCacheFail(t *testing.T) {
 	time.Sleep(interval / 2)
 
 	_, ok := cache.Get(key)
-	
+
 	if !ok {
 		t.Errorf("%s key should not be removed", key)
-	} 
-} 
+	}
+}

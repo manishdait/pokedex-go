@@ -34,12 +34,12 @@ func Evolution(cfg *internal.Config, args []string) error {
 		fmt.Printf("|\n")
 		fmt.Printf("%s", strings.ToUpper(current[0].Species.Name))
 
-		if (current[0].EvolutionDetails[0].MinLevel > 0) {
+		if current[0].EvolutionDetails[0].MinLevel > 0 {
 			fmt.Printf(" (Lv. %d)\n", current[0].EvolutionDetails[0].MinLevel)
 		}
 
 		current = current[0].EvolvesTo
-	} 
+	}
 
 	return nil
 }

@@ -7,7 +7,7 @@ type Cache struct {
 }
 
 type cacheEntry struct {
-	value []byte
+	value     []byte
 	createdAt time.Time
 }
 
@@ -15,7 +15,7 @@ func NewCache(interval time.Duration) Cache {
 	c := Cache{
 		cache: make(map[string]cacheEntry),
 	}
-	
+
 	go c.reapLoop(interval)
 
 	return c
@@ -23,7 +23,7 @@ func NewCache(interval time.Duration) Cache {
 
 func (c *Cache) Add(key string, value []byte) {
 	c.cache[key] = cacheEntry{
-		value: value,
+		value:     value,
 		createdAt: time.Now().UTC(),
 	}
 }
@@ -46,7 +46,7 @@ func (c *Cache) reapLoop(interval time.Duration) {
 
 func (c *Cache) reap(interval time.Duration) {
 	timeAgo := time.Now().UTC().Add(-interval)
-	
+
 	for key, val := range c.cache {
 		if val.createdAt.Before(timeAgo) {
 			delete(c.cache, key)
